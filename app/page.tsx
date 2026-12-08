@@ -1,69 +1,171 @@
-import Image from "next/image";
+import { SignInButton, SignUpButton, Show } from "@clerk/nextjs";
+import {
+  ArrowRightIcon,
+  BarChart3Icon,
+  LinkIcon,
+  LockIcon,
+  PencilLineIcon,
+  ScissorsIcon,
+  ZapIcon,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+
+const features = [
+  {
+    icon: ZapIcon,
+    title: "Instant short links",
+    description:
+      "Paste a long URL and get a clean, shareable short link in a single click.",
+  },
+  {
+    icon: PencilLineIcon,
+    title: "Custom slugs",
+    description:
+      "Pick a memorable slug so your links are easy to read, remember, and trust.",
+  },
+  {
+    icon: BarChart3Icon,
+    title: "Manage in one place",
+    description:
+      "Keep every link in your personal dashboard and update or remove them anytime.",
+  },
+  {
+    icon: LockIcon,
+    title: "Private by default",
+    description:
+      "Your links belong to your account. Secure sign-in keeps them yours alone.",
+  },
+];
+
+const steps = [
+  {
+    title: "Sign up for free",
+    description: "Create your account in seconds — no credit card required.",
+  },
+  {
+    title: "Paste your URL",
+    description: "Drop in any long link and optionally choose a custom slug.",
+  },
+  {
+    title: "Share anywhere",
+    description: "Copy your short link and share it in posts, emails, or chats.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="flex flex-1 flex-col">
+      <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-4 py-20 text-center sm:py-28">
+        <Badge variant="secondary">
+          <LinkIcon data-icon="inline-start" />
+          Simple. Fast. Yours.
+        </Badge>
+        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          Make long links short and shareable
+        </h1>
+        <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+          Turn unwieldy URLs into clean, memorable links. Create, manage, and
+          share them from one simple dashboard.
+        </p>
+        <Show when="signed-out">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <SignUpButton>
+              <Button size="lg">
+                Get started free
+                <ArrowRightIcon data-icon="inline-end" />
+              </Button>
+            </SignUpButton>
+            <SignInButton>
+              <Button size="lg" variant="outline">
+                Sign in
+              </Button>
+            </SignInButton>
+          </div>
+        </Show>
+      </section>
+
+      <Separator />
+
+      <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-20">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight">
+            Everything you need to share smarter
+          </h2>
+          <p className="max-w-xl text-muted-foreground">
+            A focused set of tools for creating and managing short links.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title, description }) => (
+            <Card key={title}>
+              <CardHeader>
+                <Icon className="text-primary" />
+                <CardTitle>{title}</CardTitle>
+                <CardDescription>{description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Separator />
+
+      <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-20">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight">
+            How it works
+          </h2>
+          <p className="max-w-xl text-muted-foreground">
+            From long URL to short link in three steps.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {steps.map(({ title, description }, index) => (
+            <Card key={title}>
+              <CardHeader>
+                <Badge className="w-fit">Step {index + 1}</Badge>
+                <CardTitle>{title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground">
+                {description}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <Show when="signed-out">
+        <section className="mx-auto w-full max-w-4xl px-4 pb-24">
+          <Card>
+            <CardHeader className="items-center text-center">
+              <ScissorsIcon className="text-primary" />
+              <CardTitle className="text-2xl">
+                Ready to shorten your first link?
+              </CardTitle>
+              <CardDescription>
+                Join now and start sharing cleaner links today.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex justify-center">
+              <SignUpButton>
+                <Button size="lg">
+                  Create your free account
+                  <ArrowRightIcon data-icon="inline-end" />
+                </Button>
+              </SignUpButton>
+            </CardContent>
+          </Card>
+        </section>
+      </Show>
+    </main>
   );
 }
