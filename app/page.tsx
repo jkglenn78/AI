@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import { SignInButton, SignUpButton, Show } from "@clerk/nextjs";
 import {
   ArrowRightIcon,
@@ -106,21 +107,23 @@ export default function Home() {
           Turn unwieldy URLs into clean, memorable links. Create, manage, and
           share them from one simple dashboard.
         </p>
+        <Suspense>
         <Show when="signed-out">
           <div className="flex flex-col gap-3 sm:flex-row">
-            <SignUpButton>
+            <SignUpButton mode="modal">
               <Button size="lg">
                 Get started free
                 <ArrowRightIcon data-icon="inline-end" />
               </Button>
             </SignUpButton>
-            <SignInButton>
+            <SignInButton mode="modal">
               <Button size="lg" variant="outline">
                 Sign in
               </Button>
             </SignInButton>
           </div>
         </Show>
+        </Suspense>
       </section>
 
       <Separator />
@@ -194,6 +197,7 @@ export default function Home() {
         </Accordion>
       </section>
 
+      <Suspense>
       <Show when="signed-out">
         <section className="mx-auto w-full max-w-4xl px-4 pb-24">
           <Card>
@@ -207,7 +211,7 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg">
                   Create your free account
                   <ArrowRightIcon data-icon="inline-end" />
@@ -217,6 +221,7 @@ export default function Home() {
           </Card>
         </section>
       </Show>
+      </Suspense>
 
       <Separator />
 
