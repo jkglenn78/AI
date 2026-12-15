@@ -1,3 +1,4 @@
+
 import { SignInButton, SignUpButton, Show } from "@clerk/nextjs";
 import {
   ArrowRightIcon,
@@ -8,6 +9,12 @@ import {
   ScissorsIcon,
   ZapIcon,
 } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -58,6 +65,29 @@ const steps = [
   {
     title: "Share anywhere",
     description: "Copy your short link and share it in posts, emails, or chats.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Is it free to use?",
+    answer:
+      "Yes. Creating an account and shortening links is free, with no credit card required.",
+  },
+  {
+    question: "Can I choose my own short link?",
+    answer:
+      "Yes. When you create a link you can pick a custom slug so it is easy to remember.",
+  },
+  {
+    question: "Who can see my links?",
+    answer:
+      "Your links are tied to your account and can only be managed by you after you sign in.",
+  },
+  {
+    question: "Can I edit or delete a link later?",
+    answer:
+      "Absolutely. Update the destination or remove a link anytime from your dashboard.",
   },
 ];
 
@@ -143,6 +173,27 @@ export default function Home() {
         </div>
       </section>
 
+      <Separator />
+
+      <section className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-20">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight">
+            Frequently asked questions
+          </h2>
+          <p className="max-w-xl text-muted-foreground">
+            Quick answers to common questions.
+          </p>
+        </div>
+        <Accordion defaultValue={[faqs[0].question]}>
+          {faqs.map(({ question, answer }) => (
+            <AccordionItem key={question} value={question}>
+              <AccordionTrigger>{question}</AccordionTrigger>
+              <AccordionContent>{answer}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+
       <Show when="signed-out">
         <section className="mx-auto w-full max-w-4xl px-4 pb-24">
           <Card>
@@ -166,6 +217,13 @@ export default function Home() {
           </Card>
         </section>
       </Show>
+
+      <Separator />
+
+      <footer className="mx-auto flex w-full max-w-5xl items-center justify-center gap-2 px-4 py-8 text-sm text-muted-foreground">
+        <LinkIcon />
+        <span>Link Shortener</span>
+      </footer>
     </main>
   );
 }
