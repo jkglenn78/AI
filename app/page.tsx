@@ -108,13 +108,13 @@ export default function Home() {
         </p>
         <Show when="signed-out">
           <div className="flex flex-col gap-3 sm:flex-row">
-            <SignUpButton>
+            <SignUpButton mode="modal">
               <Button size="lg">
                 Get started free
                 <ArrowRightIcon data-icon="inline-end" />
               </Button>
             </SignUpButton>
-            <SignInButton>
+            <SignInButton mode="modal">
               <Button size="lg" variant="outline">
                 Sign in
               </Button>
@@ -207,7 +207,7 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg">
                   Create your free account
                   <ArrowRightIcon data-icon="inline-end" />
